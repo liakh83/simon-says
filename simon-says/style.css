@@ -52,10 +52,10 @@
 }
 
 .main {
- display: flex;
- width: 100%;
- align-items: center;
- flex-direction: column;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
 }
 
 .input {
@@ -68,14 +68,6 @@
   margin: 20px 0;
 }
 
-.footer {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-around;
-  flex-wrap: wrap;
-}
-
 .button_start {
   padding: 10px 80px;
   background-color: aquamarine;
@@ -86,7 +78,7 @@
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  width: 80%;
+  max-width: 600px;
 }
 
 .keyboard-number {
@@ -104,8 +96,11 @@
   row-gap: 10px;
 }
 
-
-
-
-
-
+.footer {
+  padding: 20px 0 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
