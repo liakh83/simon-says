@@ -79,22 +79,22 @@ let lengthUserInput = userInput.length;
 function updateUserInput(char) {
   userInput += char;
   input.textContent = userInput;
-  if (lengthInput === lengthUserInput) {
-    validUserInput();
-  }
-}
+  validUserInput();
+ }
 
 // Physical keyboard
 let isKeyPress = false;
+
 document.addEventListener("keydown", (event) => {
-  if(isKeyPress) return;
-  if (isBlockedKeyboard) return;
+  if (isKeyPress || isBlockedKeyboard) return;
   if (
     !btnStart.classList.contains("hidden") ||
     userInput.length >= lengthInput
   ) {
     return;
   }
+  isKeyPress = true;
+
   const code = event.code;
   console.log(code);
   if (code.startsWith("Key") || code.startsWith("Digit")) {
@@ -112,9 +112,70 @@ document.addEventListener("keyup", (event) => {
 // Virtual keyboard
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
+
     if (lengthUserInput < lengthInput) {
-      updateUserInput(button.textContent);
-      console.log(`userInput v : ${updateUserInput(button.textContent)}`);
+      updateUserInput(button.textContent.trim());
+      console.log("Handler attached");
+      // console.log(`userInput v : ${updateUserInput(button.textContent)}`);
     }
+  
   });
+});
+
+let isReapedUsed = true;
+
+function validUserInput() {
+  const correctSequence = randomIndices.map((index) =>
+    buttons[index].textContent.trim()
+  );
+  for (let i = 0; i < userInput.length; i += 1) {
+    if (userInput[i] !== correctSequence[i]) {
+      if (isReapedUsed) {
+        isReapedUsed = false;
+        alert("you  have 1 chance");
+        lightingRandomButton();
+        return true;
+      } else {
+        resetGame();
+        alert("you lues, game over");
+        return false;
+      }
+    }
+  }
+
+  if (userInput === correctSequence) {
+    alert("you lucky");
+    nextRound();
+  }
+  return null;
+}
+
+console.log(validUserInput());
+
+function nextRound() {
+  round += 1;
+  count += 2;
+  input.textContent = "";
+  userInput = "";
+  randomButtons(round, count);
+  lightingRandomButton();
+}
+
+function resetGame() {
+  round = 1;
+  count = 2;
+  input.textContent = "";
+  userInput = "";
+  randomIndices.length = 0;
+  toggleButtonState(false);
+  isReapedUsed = true;
+  // randomButtons(round, count);
+  // lightingRandomButton();
+}
+
+const repeatGame = document.querySelector(".button_repeat");
+repeatGame.addEventListener("click", () => {
+  if (!isReapedUsed) return;
+  isReapedUsed = false;
+  lightingRandomButton();
 });
