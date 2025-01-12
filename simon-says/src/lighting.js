@@ -5,12 +5,23 @@ import { buttonsNumber } from "./variables.js";
 import { buttonsLetter } from "./variables.js";
 import { btnStart } from "./variables.js";
 import { input } from "./variables.js";
-console.log(buttonsLetter[2], buttonsNumber[3])
-// const buttons = Array.from(container.querySelectorAll(".keyboard__button"));
-export let count = 0;
-//  buttons.length;
-console.log(count);
+
+let count = 0;
 let round = 2;
+let userInput = "";
+let isBlockedKeyboard = false;
+
+function toggleButtonState(disable) {
+  const buttons = document.querySelectorAll(".keyboard__button");
+  buttons.forEach((button) => {
+    if (disable) {
+      button.classList.add("disable");
+    } else {
+      button.classList.remove("disable");
+    }
+  });
+  isBlockedKeyboard = disable;
+}
 
 export function changeCount() {
   if (btnEasy.classList.contains("button_active")) {
@@ -21,48 +32,50 @@ export function changeCount() {
     count = 36;
   }
   return count;
-};
+}
+
 changeCount();
 
 const randomIndices = [];
 function randomButtons(round, count) {
   while (randomIndices.length < round) {
     const randomIndex = Math.floor(Math.random() * count);
-     if (!randomIndices.includes(randomIndex)) {
-    randomIndices.push(randomIndex);
-     }
+    if (!randomIndices.includes(randomIndex)) {
+      randomIndices.push(randomIndex);
+    }
   }
 }
-console.log({randomIndices})
+
 randomButtons(round, count);
-
-
-
 
 export function lightingRandomButton() {
   let buttons;
   if (btnEasy.classList.contains("button_active")) {
-   buttons = buttonsNumber;
+    buttons = buttonsNumber;
   } else if (btnMedium.classList.contains("button_active")) {
     buttons = buttonsLetter;
   } else if (btnHard.classList.contains("button_active")) {
-    buttons = [ ...buttonsLetter, ...buttonsNumber];
+    buttons = [...buttonsLetter, ...buttonsNumber];
   }
-  const l = randomIndices.length;
-  console.log( buttons)
-  randomIndices.forEach((index, l) => {
+  toggleButtonState(true);
+  const totalSteps = randomIndices.length;
+  randomIndices.forEach((index, step) => {
     setTimeout(() => {
       buttons[index].classList.add("light");
       setTimeout(() => {
         buttons[index].classList.remove("light");
-        console.log(index , l)
-      }, 500);
-    }, l * 500);
+        if (step === totalSteps - 1) {
+          toggleButtonState(false);
+        }
+      }, 400);
+    }, step * 400);
   });
 }
 
 document.addEventListener("keydown", (event) => {
-  if (!btnStart.classList.contains("hidden")) return;
+  if (isBlockedKeyboard) return;
+  if (!btnStart.classList.contains("hidden") || ) {
+    return};
   const code = event.code;
   console.log(code);
   if (code.startsWith("Key") || code.startsWith("Digit")) {
