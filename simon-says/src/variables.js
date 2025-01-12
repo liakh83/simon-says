@@ -1,3 +1,5 @@
+import { lightingRandomButton } from "./lighting.js";
+
 const page = document.createElement("div");
 page.classList.add("page");
 
@@ -14,15 +16,15 @@ const menuButton = document.createElement("div");
 menuButton.classList.add("menu__button");
 // Menu Buttons
 export const btnEasy = document.createElement("button");
-btnEasy.textContent = 'Easy';
+btnEasy.textContent = "Easy";
 btnEasy.classList.add("button", "button-easy", "button_active");
 
 export const btnMedium = document.createElement("button");
-btnMedium.textContent = 'Medium';
+btnMedium.textContent = "Medium";
 btnMedium.classList.add("button", "button-medium", "tabs");
 
 export const btnHard = document.createElement("button");
-btnHard.textContent = 'Hard';
+btnHard.textContent = "Hard";
 btnHard.classList.add("button", "button-hard", "tabs");
 
 menuButton.append(btnEasy, btnMedium, btnHard);
@@ -32,11 +34,11 @@ menuText.classList.add("menu__text");
 
 const spanRound = document.createElement("span");
 spanRound.classList.add("text", "round");
-spanRound.textContent = 'Round:';
+spanRound.textContent = "Round:";
 // Current score round
 const spanCount = document.createElement("span");
 spanCount.classList.add("text", "count");
-spanCount.textContent = '1 / 5';
+spanCount.textContent = "1 / 5";
 
 menuText.append(spanRound, spanCount);
 
@@ -46,43 +48,45 @@ header.append(menu);
 const main = document.createElement("div");
 main.classList.add("main");
 
-const label = document.createElement("label");
-label.setAttribute("for", "main-input");
-
-const input = document.createElement("input");
+export const input = document.createElement("div");
 input.classList.add("input");
-input.id = "main-input";
-input.type = "text";
-input.setAttribute("readonly", true);
-
-label.append(input);
+input.textContent = "";
 
 const keyboard = document.createElement("div");
 keyboard.classList.add("keyboard");
 
-main.append(label, keyboard);
+main.append(input, keyboard);
 
 export const keyboardNumber = document.createElement("div");
 keyboardNumber.classList.add("keyboard-number");
 
+export const buttons = [];
+console.log(buttons)
 for (let i = 0; i < 10; i += 1) {
   const btnNumber = document.createElement("div");
   btnNumber.classList.add("keyboard__button", "button", "tabs");
   btnNumber.textContent = i;
   keyboardNumber.append(btnNumber);
+  buttons.push(btnNumber);
+  btnNumber.addEventListener("click", () => {
+    if (!btnStart.classList.contains('hidden')) return;
+    input.textContent += i;
+  });
 }
 
 export const keyboardLetter = document.createElement("div");
 keyboardLetter.classList.add("keyboard-letter", "hidden");
 
-const letters = 'QWERTYUIOPASDFGHJKLZXCVBNM'.split('');
-console.log(letters);
+const letters = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
 letters.forEach((letter) => {
   const btnLetter = document.createElement("button");
   btnLetter.classList.add("keyboard__button", "button", "tabs");
-  console.log(letter);
   btnLetter.textContent = letter;
   keyboardLetter.append(btnLetter);
+  btnLetter.addEventListener("click", () => {
+    if (!btnStart.classList.contains('hidden')) return;
+    input.textContent += letter;
+  });
 });
 
 keyboard.append(keyboardNumber, keyboardLetter);
@@ -92,18 +96,19 @@ footer.classList.add("footer");
 
 export const btnStart = document.createElement("button");
 btnStart.classList.add("button", "button_start", "tabs");
-btnStart.textContent = 'Start';
+btnStart.textContent = "Start";
 
 const footerBtn = document.createElement("div");
 footerBtn.classList.add("footer-btn");
 
 export const btnNewGame = document.createElement("button");
 btnNewGame.classList.add("button", "button_new-game", "tabs");
-btnNewGame.textContent = 'New game';
+btnNewGame.textContent = "New game";
 
-const btnRepeat = document.createElement("button");
+export const btnRepeat = document.createElement("button");
 btnRepeat.classList.add("button", "button_repeat", "tabs");
-btnRepeat.textContent = 'Repeat the sequence';
+btnRepeat.textContent = "Repeat the sequence";
+
 footerBtn.append(btnNewGame, btnRepeat);
 
 footer.append(btnStart, footerBtn);
@@ -111,5 +116,3 @@ footer.append(btnStart, footerBtn);
 pageContent.append(header, main, footer);
 page.append(pageContent);
 document.body.append(page);
-
-

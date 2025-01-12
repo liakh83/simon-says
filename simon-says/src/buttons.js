@@ -1,4 +1,5 @@
-import * as variables from './variables.js';
+import { lightingRandomButton } from "./lighting.js";
+import * as variables from "./variables.js";
 variables.btnMedium.addEventListener("click", () => {
   variables.btnEasy.classList.remove("button_active");
   variables.btnEasy.classList.add("tabs");
@@ -35,11 +36,17 @@ variables.btnHard.addEventListener("click", () => {
   variables.keyboardNumber.classList.remove("hidden");
 });
 
-variables.btnStart.addEventListener('click', () => {
+variables.btnStart.addEventListener("click", () => {
   variables.btnStart.classList.add("hidden");
-})
+  lightingRandomButton(variables.keyboardNumber);
+  lightingRandomButton(variables.keyboardLetter);
+});
 
-variables.btnNewGame.addEventListener('click', () => {
+variables.btnNewGame.addEventListener("click", () => {
   variables.btnStart.classList.remove("hidden");
-})
+  variables.input.textContent = "";
+});
 
+variables.btnRepeat.addEventListener('click', () => {
+  
+})
