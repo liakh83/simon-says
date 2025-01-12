@@ -65,10 +65,10 @@ for (let i = 0; i < 10; i += 1) {
   btnNumber.textContent = i;
   keyboardNumber.append(btnNumber);
   buttonsNumber.push(btnNumber);
-  btnNumber.addEventListener("click", () => {
-    if (!btnStart.classList.contains('hidden')) return;
-    input.textContent += i;
-  });
+  // btnNumber.addEventListener("click", () => {
+    // if (!btnStart.classList.contains('hidden')) return;
+    // input.textContent += i;
+  // });
 }
 console.log(keyboardNumber)
 
@@ -82,10 +82,10 @@ letters.forEach((letter) => {
   btnLetter.textContent = letter;
   keyboardLetter.append(btnLetter);
   buttonsLetter.push(btnLetter);
-  btnLetter.addEventListener("click", () => {
-    if (!btnStart.classList.contains('hidden')) return;
-    input.textContent += letter;
-  });
+  // btnLetter.addEventListener("click", () => {
+    // if (!btnStart.classList.contains('hidden')) return;
+    // input.textContent += letter;
+  // });
 });
 console.log(keyboardLetter)
 keyboard.append(keyboardNumber, keyboardLetter);

@@ -10,9 +10,9 @@ let count = 0;
 let round = 2;
 let userInput = "";
 let isBlockedKeyboard = false;
+const buttons = document.querySelectorAll(".keyboard__button");
 
 function toggleButtonState(disable) {
-  const buttons = document.querySelectorAll(".keyboard__button");
   buttons.forEach((button) => {
     if (disable) {
       button.classList.add("disable");
@@ -48,6 +48,8 @@ function randomButtons(round, count) {
 
 randomButtons(round, count);
 
+const lengthInput = randomIndices.length;
+
 export function lightingRandomButton() {
   let buttons;
   if (btnEasy.classList.contains("button_active")) {
@@ -58,13 +60,13 @@ export function lightingRandomButton() {
     buttons = [...buttonsLetter, ...buttonsNumber];
   }
   toggleButtonState(true);
-  const totalSteps = randomIndices.length;
+
   randomIndices.forEach((index, step) => {
     setTimeout(() => {
       buttons[index].classList.add("light");
       setTimeout(() => {
         buttons[index].classList.remove("light");
-        if (step === totalSteps - 1) {
+        if (step === lengthInput - 1) {
           toggleButtonState(false);
         }
       }, 400);
@@ -72,14 +74,47 @@ export function lightingRandomButton() {
   });
 }
 
+let lengthUserInput = userInput.length;
+
+function updateUserInput(char) {
+  userInput += char;
+  input.textContent = userInput;
+  if (lengthInput === lengthUserInput) {
+    validUserInput();
+  }
+}
+
+// Physical keyboard
+let isKeyPress = false;
 document.addEventListener("keydown", (event) => {
+  if(isKeyPress) return;
   if (isBlockedKeyboard) return;
-  if (!btnStart.classList.contains("hidden") || ) {
-    return};
+  if (
+    !btnStart.classList.contains("hidden") ||
+    userInput.length >= lengthInput
+  ) {
+    return;
+  }
   const code = event.code;
   console.log(code);
   if (code.startsWith("Key") || code.startsWith("Digit")) {
     const char = code.startsWith("Key") ? code.slice(3) : code.slice(5);
     input.textContent += char;
+    updateUserInput(char);
+    console.log(`userInput p : ${updateUserInput(char)}`);
   }
+});
+
+document.addEventListener("keyup", (event) => {
+  isKeyPress = false;
+});
+
+// Virtual keyboard
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (lengthUserInput < lengthInput) {
+      updateUserInput(button.textContent);
+      console.log(`userInput v : ${updateUserInput(button.textContent)}`);
+    }
+  });
 });
