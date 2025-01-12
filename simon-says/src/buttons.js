@@ -5,6 +5,7 @@ import { lightingRandomButton } from "./lighting.js";
 import * as variables from "./variables.js";
 
 variables.btnMedium.addEventListener("click", () => {
+  
   variables.btnEasy.classList.remove("button_active");
   variables.btnEasy.classList.add("tabs");
   variables.btnMedium.classList.add("button_active");
@@ -82,9 +83,19 @@ variables.btnNewGame.addEventListener("click", () => {
   );
 
   variables.input.textContent = "";
+  repeatNewGame();
 });
 
+let isReapedUsed = false;
+
 variables.btnRepeat.addEventListener("click", () => {
-  variables.btnRepeat;
-  lightingRandomButton()
+  if (isReapedUsed) return;
+  variables.btnRepeat.classList.add("disable");
+  isReapedUsed = true;
+  lightingRandomButton();
 });
+
+function repeatNewGame() {
+  isReapedUsed = false;
+  variables.btnRepeat.classList.remove("disable");
+}
