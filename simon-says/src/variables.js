@@ -27,8 +27,8 @@ btnHard.classList.add("button", "button-hard", "tabs");
 
 menuButton.append(btnEasy, btnMedium, btnHard);
 
-const menuText = document.createElement("div");
-menuText.classList.add("menu__text");
+export const menuText = document.createElement("div");
+menuText.classList.add("menu__text", "hidden");
 
 const spanRound = document.createElement("span");
 spanRound.classList.add("text", "round");
@@ -58,35 +58,36 @@ main.append(input, keyboard);
 export const keyboardNumber = document.createElement("div");
 keyboardNumber.classList.add("keyboard-number");
 
-export const buttons = [];
+export const buttonsNumber = [];
 for (let i = 0; i < 10; i += 1) {
   const btnNumber = document.createElement("div");
   btnNumber.classList.add("keyboard__button", "button", "tabs");
   btnNumber.textContent = i;
   keyboardNumber.append(btnNumber);
-  buttons.push(btnNumber);
+  buttonsNumber.push(btnNumber);
   btnNumber.addEventListener("click", () => {
     if (!btnStart.classList.contains('hidden')) return;
     input.textContent += i;
   });
 }
-console.log(buttons)
+console.log(keyboardNumber)
 
 export const keyboardLetter = document.createElement("div");
 keyboardLetter.classList.add("keyboard-letter", "hidden");
-
+export const buttonsLetter = [];
 const letters = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
 letters.forEach((letter) => {
   const btnLetter = document.createElement("button");
   btnLetter.classList.add("keyboard__button", "button", "tabs");
   btnLetter.textContent = letter;
   keyboardLetter.append(btnLetter);
+  buttonsLetter.push(btnLetter);
   btnLetter.addEventListener("click", () => {
     if (!btnStart.classList.contains('hidden')) return;
     input.textContent += letter;
   });
 });
-
+console.log(keyboardLetter)
 keyboard.append(keyboardNumber, keyboardLetter);
 
 const footer = document.createElement("div");
@@ -100,11 +101,11 @@ const footerBtn = document.createElement("div");
 footerBtn.classList.add("footer-btn");
 
 export const btnNewGame = document.createElement("button");
-btnNewGame.classList.add("button", "button_new-game", "tabs");
+btnNewGame.classList.add("button", "button_new-game", "tabs", 'hidden');
 btnNewGame.textContent = "New game";
 
 export const btnRepeat = document.createElement("button");
-btnRepeat.classList.add("button", "button_repeat", "tabs");
+btnRepeat.classList.add("button", "button_repeat", "tabs", 'hidden');
 btnRepeat.textContent = "Repeat the sequence";
 
 footerBtn.append(btnNewGame, btnRepeat);

@@ -1,5 +1,5 @@
-import { count } from './lighting.js'
-import { changeCount } from './lighting.js'
+import { count } from "./lighting.js";
+import { changeCount } from "./lighting.js";
 import { lightingRandomButton } from "./lighting.js";
 
 import * as variables from "./variables.js";
@@ -44,20 +44,47 @@ variables.btnHard.addEventListener("click", () => {
   variables.keyboardNumber.classList.remove("hidden");
 
   changeCount();
-  console.log(`Current btnHard:${count}`);
 });
 
 variables.btnStart.addEventListener("click", () => {
   variables.btnStart.classList.add("hidden");
-  lightingRandomButton(variables.keyboardNumber);
-  lightingRandomButton(variables.keyboardLetter);
+
+  [variables.menuText, variables.btnRepeat, variables.btnNewGame].forEach(
+    (button) => {
+      button.classList.remove("hidden");
+    }
+  );
+
+  [variables.btnHard, variables.btnMedium, variables.btnEasy].forEach(
+    (button) => {
+      button.classList.add("disable");
+      button.disabled = true;
+    }
+  );
+
+  lightingRandomButton();
 });
 
 variables.btnNewGame.addEventListener("click", () => {
   variables.btnStart.classList.remove("hidden");
+
+  [variables.menuText, variables.btnRepeat, variables.btnNewGame].forEach(
+    (button) => {
+      button.classList.add("hidden");
+    }
+  );
+
+  [variables.btnHard, variables.btnMedium, variables.btnEasy].forEach(
+    (button) => {
+      button.classList.remove("disable");
+      button.disabled = false;
+    }
+  );
+
   variables.input.textContent = "";
 });
 
-variables.btnRepeat.addEventListener('click', () => {
-
-})
+variables.btnRepeat.addEventListener("click", () => {
+  variables.btnRepeat;
+  lightingRandomButton()
+});

@@ -150,3 +150,9 @@
   background-color:  bisque;
   transition:  background-color 0.3s ease-in-out ;
 }
+
+.disable {
+  opacity: 0.8;
+  pointer-events: none;
+  cursor: default;
+}
