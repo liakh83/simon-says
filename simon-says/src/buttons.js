@@ -1,5 +1,9 @@
+import { count } from './lighting.js'
+import { changeCount } from './lighting.js'
 import { lightingRandomButton } from "./lighting.js";
+
 import * as variables from "./variables.js";
+
 variables.btnMedium.addEventListener("click", () => {
   variables.btnEasy.classList.remove("button_active");
   variables.btnEasy.classList.add("tabs");
@@ -10,6 +14,8 @@ variables.btnMedium.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.remove("hidden");
   variables.keyboardNumber.classList.add("hidden");
+  changeCount();
+  console.log(`Current btnMedium: ${count}`);
 });
 
 variables.btnEasy.addEventListener("click", () => {
@@ -22,6 +28,8 @@ variables.btnEasy.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.add("hidden");
   variables.keyboardNumber.classList.remove("hidden");
+  changeCount();
+  console.log(`Current btnEas: ${count}`);
 });
 
 variables.btnHard.addEventListener("click", () => {
@@ -34,6 +42,9 @@ variables.btnHard.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.remove("hidden");
   variables.keyboardNumber.classList.remove("hidden");
+
+  changeCount();
+  console.log(`Current btnHard:${count}`);
 });
 
 variables.btnStart.addEventListener("click", () => {
@@ -48,5 +59,5 @@ variables.btnNewGame.addEventListener("click", () => {
 });
 
 variables.btnRepeat.addEventListener('click', () => {
-  
+
 })

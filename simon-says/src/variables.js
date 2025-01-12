@@ -1,5 +1,3 @@
-import { lightingRandomButton } from "./lighting.js";
-
 const page = document.createElement("div");
 page.classList.add("page");
 
@@ -61,7 +59,6 @@ export const keyboardNumber = document.createElement("div");
 keyboardNumber.classList.add("keyboard-number");
 
 export const buttons = [];
-console.log(buttons)
 for (let i = 0; i < 10; i += 1) {
   const btnNumber = document.createElement("div");
   btnNumber.classList.add("keyboard__button", "button", "tabs");
@@ -73,6 +70,7 @@ for (let i = 0; i < 10; i += 1) {
     input.textContent += i;
   });
 }
+console.log(buttons)
 
 export const keyboardLetter = document.createElement("div");
 keyboardLetter.classList.add("keyboard-letter", "hidden");
