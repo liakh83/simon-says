@@ -37,7 +37,9 @@ export function changeCount() {
 changeCount();
 
 const randomIndices = [];
+
 function randomButtons(round, count) {
+  const count = changeCount();
   while (randomIndices.length < round) {
     const randomIndex = Math.floor(Math.random() * count);
     if (!randomIndices.includes(randomIndex)) {
@@ -79,7 +81,7 @@ let lengthUserInput = userInput.length;
 function updateUserInput(char) {
   userInput += char;
   input.textContent = userInput;
-   validUserInput();
+  validUserInput();
 }
 
 // Physical keyboard
@@ -127,25 +129,25 @@ function validUserInput() {
     buttons[index].textContent.trim()
   );
 
-  const userSequence = userInput.split("").map((item) => item.trim())
+  const userSequence = userInput.split("").map((item) => item.trim());
 
   console.log(`const correctSequence :${correctSequence} `);
   console.log(`const user Sequence :${userSequence}`);
-console.log(`type userSequence: ${typeof userSequence}`)
-console.log(`type correctSequence: ${typeof correctSequence}`)
+  console.log(`type userSequence: ${typeof userSequence}`);
+  console.log(`type correctSequence: ${typeof correctSequence}`);
 
   for (let i = 0; i < userSequence.length; i += 1) {
     if (userSequence[i] !== correctSequence[i]) {
       console.log(`userSequence ${i}:${userSequence[i]}`);
-    console.log(`correctSequence ${i}:${correctSequence[i]} `);
+      console.log(`correctSequence ${i}:${correctSequence[i]} `);
       if (isReapedUsed) {
         isReapedUsed = false;
-        alert("you  have 1 chance");
+        showMessage("you  have last chance");
         lightingRandomButton();
         return true;
       } else {
         resetGame();
-        alert("you lues, game over");
+        showMessage("you lues, game over");
         return false;
       }
     }
@@ -154,12 +156,11 @@ console.log(`type correctSequence: ${typeof correctSequence}`)
   if (userSequence.length === correctSequence.length) {
     console.log(`userInput:${userSequence} `);
     console.log(`correctSequence:${correctSequence} `);
-    // alert("you lucky");
+    showMessage("You lucky! Press 'Close' to continue.");
     nextRound();
   }
   return null;
 }
-
 
 function nextRound() {
   round += 1;
@@ -189,3 +190,33 @@ repeatGame.addEventListener("click", () => {
   isReapedUsed = false;
   lightingRandomButton();
 });
+
+function createPopup(text) {
+  const background = document.createElement("div");
+  background.classList.add("background-popup", "hidden-none");
+
+  const popup = document.createElement("div");
+  popup.classList.add("popup");
+
+  const popupContent = document.createElement("p");
+  popupContent.classList.add("popup-content");
+  popupContent.textContent = text;
+
+  const closePopup = document.createElement("button");
+  closePopup.classList.add("close-popup");
+  closePopup.textContent = "Close";
+
+  popup.append(popupContent, closePopup);
+  background.append(popup);
+  document.body.append(background);
+
+  closePopup.addEventListener("click", () => {
+    background.classList.add("hidden-none");
+  });
+  return background;
+}
+
+function showMessage(text) {
+  const background = createPopup(text);
+  background.classList.remove("hidden-none");
+}
