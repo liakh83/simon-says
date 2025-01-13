@@ -1,7 +1,5 @@
 import * as variables from "./variables.js";
 
-let count = 0;
-console.log(`count initial ${count}`);
 let round = 2;
 let userInput = "";
 let isBlockedKeyboard = false;
@@ -18,28 +16,21 @@ function toggleButtonState(disable) {
   isBlockedKeyboard = disable;
 }
 
-export function changeCount() {
-  if (variables.btnEasy.classList.contains("button_active")) {
-    count = 10;
-  } else if (variables.btnMedium.classList.contains("button_active")) {
-    count = 26;
-  } else if (variables.btnHard.classList.contains("button_active")) {
-    count = 36;
-  }
-  return count;
-}
-
-export function getCount() {
-  return changeCount();
-}
-console.log(`count return getCount ${getCount()}`);
-
-// changeCount();
-console.log(`count return function ${changeCount()}`);
-
 const randomIndices = [];
 
-function randomButtons(round, count) {
+function randomButtons(round) {
+  let count;
+  if (variables.btnEasy.classList.contains("button_active")) {
+    count = 10;
+    console.log(` 10 count  ${count}`)
+  } else if (variables.btnMedium.classList.contains("button_active")) {
+    count = 26;
+    console.log(` 26 count  ${count}`)
+  } else if (variables.btnHard.classList.contains("button_active")) {
+    count = 36;
+
+    console.log(` 36 count  ${count}`)
+  }
   console.log(`count in function randomButtons( count) ${count}`);
   console.log(`count in function while randomButtons(round) ${round}`);
 
@@ -50,8 +41,7 @@ function randomButtons(round, count) {
     }
   }
 }
-
-randomButtons(round, count);
+// randomButtons(round)
 
 const lengthInput = randomIndices.length;
 
@@ -153,11 +143,9 @@ function validUserInput() {
         isReapedUsed = false;
         showMessage("you  have last chance");
         lightingRandomButton();
-        return true;
       } else {
         resetGame();
         showMessage("you lues, game over");
-        return false;
       }
     }
   }
@@ -165,9 +153,9 @@ function validUserInput() {
   if (userSequence.length === correctSequence.length) {
     showMessage("You lucky! Press 'Close' to continue.");
     variables.btnRepeat.textContent = "Next";
-    variables.btnRepeat.classList.remove("disable")
+    variables.btnRepeat.classList.remove("disable");
+    isReapedUs = false;
   }
-  return null;
 }
 
 let roundScore = 1;
@@ -179,13 +167,12 @@ function nextRound() {
   variables.input.textContent = "";
   userInput = "";
   randomIndices.length = 0;
-  randomButtons(round, count);
+  randomButtons(round);
   lightingRandomButton();
 }
 
 function resetGame() {
   round = 2;
-  count = 0;
   roundScore = 1;
   variables.spanCount.textContent = roundScore;
   variables.input.textContent = "";
@@ -193,8 +180,14 @@ function resetGame() {
   randomIndices.length = 0;
   toggleButtonState(false);
   isReapedUsed = true;
-  randomButtons(round, count);
-  lightingRandomButton();
+  isReapedUs = false;
+  // randomButtons(round);
+  // lightingRandomButton();
+}
+
+function startGame() {
+   randomButtons(round);
+   lightingRandomButton();
 }
 
 const repeatGame = document.querySelector(".button_repeat");
@@ -247,7 +240,6 @@ variables.btnMedium.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.remove("hidden");
   variables.keyboardNumber.classList.add("hidden");
-  getCount();
 });
 
 variables.btnEasy.addEventListener("click", () => {
@@ -260,7 +252,6 @@ variables.btnEasy.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.add("hidden");
   variables.keyboardNumber.classList.remove("hidden");
-  getCount();
 });
 
 variables.btnHard.addEventListener("click", () => {
@@ -273,7 +264,6 @@ variables.btnHard.addEventListener("click", () => {
 
   variables.keyboardLetter.classList.remove("hidden");
   variables.keyboardNumber.classList.remove("hidden");
-  getCount();
 });
 
 variables.btnStart.addEventListener("click", () => {
@@ -291,8 +281,7 @@ variables.btnStart.addEventListener("click", () => {
       button.disabled = true;
     }
   );
-
-  lightingRandomButton();
+  startGame();
 });
 
 variables.btnNewGame.addEventListener("click", () => {
@@ -313,12 +302,20 @@ variables.btnNewGame.addEventListener("click", () => {
 
   variables.input.textContent = "";
   repeatNewGame();
+  resetGame()
 });
 
 let isReapedUs = false;
 
-
 variables.btnRepeat.addEventListener("click", () => {
+  if (variables.btnRepeat.textContent === "Next") {
+    nextRound();
+    variables.btnRepeat.textContent = "Repeat the sequence";
+    variables.btnRepeat.classList.remove("disable");
+    isReapedUs = false;
+    return;
+  }
+
   if (isReapedUs) return;
   variables.btnRepeat.classList.add("disable");
   isReapedUs = true;
@@ -328,4 +325,7 @@ variables.btnRepeat.addEventListener("click", () => {
 function repeatNewGame() {
   isReapedUs = false;
   variables.btnRepeat.classList.remove("disable");
+  variables.input.textContent = "";
+  userInput = "";
+  randomIndices.length = 0;
 }
