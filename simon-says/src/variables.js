@@ -34,9 +34,9 @@ const spanRound = document.createElement("span");
 spanRound.classList.add("text", "round");
 spanRound.textContent = "Round:";
 // Current score round
-const spanCount = document.createElement("span");
+export const spanCount = document.createElement("span");
 spanCount.classList.add("text", "count");
-spanCount.textContent = "1 / 5";
+spanCount.textContent = "1";
 
 menuText.append(spanRound, spanCount);
 
@@ -65,12 +65,7 @@ for (let i = 0; i < 10; i += 1) {
   btnNumber.textContent = i;
   keyboardNumber.append(btnNumber);
   buttonsNumber.push(btnNumber);
-  // btnNumber.addEventListener("click", () => {
-    // if (!btnStart.classList.contains('hidden')) return;
-    // input.textContent += i;
-  // });
 }
-console.log(keyboardNumber)
 
 export const keyboardLetter = document.createElement("div");
 keyboardLetter.classList.add("keyboard-letter", "hidden");
@@ -82,12 +77,8 @@ letters.forEach((letter) => {
   btnLetter.textContent = letter;
   keyboardLetter.append(btnLetter);
   buttonsLetter.push(btnLetter);
-  // btnLetter.addEventListener("click", () => {
-    // if (!btnStart.classList.contains('hidden')) return;
-    // input.textContent += letter;
-  // });
 });
-console.log(keyboardLetter)
+
 keyboard.append(keyboardNumber, keyboardLetter);
 
 const footer = document.createElement("div");
@@ -101,11 +92,11 @@ const footerBtn = document.createElement("div");
 footerBtn.classList.add("footer-btn");
 
 export const btnNewGame = document.createElement("button");
-btnNewGame.classList.add("button", "button_new-game", "tabs", 'hidden');
+btnNewGame.classList.add("button", "button_new-game", "tabs", "hidden");
 btnNewGame.textContent = "New game";
 
 export const btnRepeat = document.createElement("button");
-btnRepeat.classList.add("button", "button_repeat", "tabs", 'hidden');
+btnRepeat.classList.add("button", "button_repeat", "tabs", "hidden");
 btnRepeat.textContent = "Repeat the sequence";
 
 footerBtn.append(btnNewGame, btnRepeat);
