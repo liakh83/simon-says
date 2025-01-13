@@ -79,8 +79,8 @@ let lengthUserInput = userInput.length;
 function updateUserInput(char) {
   userInput += char;
   input.textContent = userInput;
-  validUserInput();
- }
+   validUserInput();
+}
 
 // Physical keyboard
 let isKeyPress = false;
@@ -112,13 +112,11 @@ document.addEventListener("keyup", (event) => {
 // Virtual keyboard
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
-
     if (lengthUserInput < lengthInput) {
       updateUserInput(button.textContent.trim());
       console.log("Handler attached");
       // console.log(`userInput v : ${updateUserInput(button.textContent)}`);
     }
-  
   });
 });
 
@@ -128,8 +126,18 @@ function validUserInput() {
   const correctSequence = randomIndices.map((index) =>
     buttons[index].textContent.trim()
   );
-  for (let i = 0; i < userInput.length; i += 1) {
-    if (userInput[i] !== correctSequence[i]) {
+
+  const userSequence = userInput.split("").map((item) => item.trim())
+
+  console.log(`const correctSequence :${correctSequence} `);
+  console.log(`const user Sequence :${userSequence}`);
+console.log(`type userSequence: ${typeof userSequence}`)
+console.log(`type correctSequence: ${typeof correctSequence}`)
+
+  for (let i = 0; i < userSequence.length; i += 1) {
+    if (userSequence[i] !== correctSequence[i]) {
+      console.log(`userSequence ${i}:${userSequence[i]}`);
+    console.log(`correctSequence ${i}:${correctSequence[i]} `);
       if (isReapedUsed) {
         isReapedUsed = false;
         alert("you  have 1 chance");
@@ -143,20 +151,22 @@ function validUserInput() {
     }
   }
 
-  if (userInput === correctSequence) {
-    alert("you lucky");
+  if (userSequence.length === correctSequence.length) {
+    console.log(`userInput:${userSequence} `);
+    console.log(`correctSequence:${correctSequence} `);
+    // alert("you lucky");
     nextRound();
   }
   return null;
 }
 
-console.log(validUserInput());
 
 function nextRound() {
   round += 1;
   count += 2;
   input.textContent = "";
   userInput = "";
+  randomIndices.length = 0;
   randomButtons(round, count);
   lightingRandomButton();
 }
