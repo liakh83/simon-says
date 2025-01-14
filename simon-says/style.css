@@ -51,6 +51,13 @@
   flex-wrap: wrap;
 }
 
+.menu__text {
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.06rem;
+  
+}
+
 .main {
   display: flex;
   width: 100%;
