@@ -19,9 +19,6 @@ function toggleButtonState(disable) {
 const randomIndices = [];
 
 function randomButtons(round) {
-  if (round > 11) {
-    resetGame();
-  }
   let count;
   if (variables.btnEasy.classList.contains("button_active")) {
     count = 10;
@@ -186,6 +183,11 @@ function nextRound() {
   variables.input.textContent = "";
   userInput = "";
   randomIndices.length = 0;
+  if (roundScore > 5) {
+    showMessage("Congratulations! You've completed all rounds")
+    resetToStartGame()
+    return
+  }
   randomButtons(round);
   lightingRandomButton();
 }
@@ -207,6 +209,23 @@ function resetGame() {
 function startGame() {
    randomButtons(round);
    lightingRandomButton();
+}
+
+function resetToStartGame() {
+  variables.btnStart.classList.remove("hidden");
+  [variables.menuText, variables.btnRepeat, variables.btnNewGame].forEach(
+    (button) => {
+      button.classList.add("hidden");
+    }
+  );
+
+  [variables.btnHard, variables.btnMedium, variables.btnEasy].forEach(
+    (button) => {
+      button.classList.remove("disable");
+      button.disabled = false;
+    }
+  );
+  resetGame()
 }
 
 const repeatGame = document.querySelector(".button_repeat");
