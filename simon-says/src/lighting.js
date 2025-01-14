@@ -19,6 +19,9 @@ function toggleButtonState(disable) {
 const randomIndices = [];
 
 function randomButtons(round) {
+  if (round > 11) {
+    resetGame();
+  }
   let count;
   if (variables.btnEasy.classList.contains("button_active")) {
     count = 10;
@@ -33,7 +36,6 @@ function randomButtons(round) {
   }
   console.log(`count in function randomButtons( count) ${count}`);
   console.log(`count in function while randomButtons(round) ${round}`);
-
   while (randomIndices.length < round) {
     const randomIndex = Math.floor(Math.random() * count);
     if (!randomIndices.includes(randomIndex)) {
@@ -43,9 +45,8 @@ function randomButtons(round) {
 }
 // randomButtons(round)
 
-const lengthInput = randomIndices.length;
 
-export function lightingRandomButton() {
+function lightingRandomButton() {
   let buttons;
   if (variables.btnEasy.classList.contains("button_active")) {
     buttons = variables.buttonsNumber;
@@ -62,7 +63,7 @@ export function lightingRandomButton() {
       console.log(buttons[index].textContent);
       setTimeout(() => {
         buttons[index].classList.remove("light");
-        if (step === lengthInput - 1) {
+        if (step === randomIndices.length - 1) {
           toggleButtonState(false);
         }
       }, 500);
@@ -70,7 +71,6 @@ export function lightingRandomButton() {
   });
 }
 
-let lengthUserInput = userInput.length;
 
 function updateUserInput(char) {
   userInput += char;
@@ -79,44 +79,52 @@ function updateUserInput(char) {
 }
 
 // Physical keyboard
-let isKeyPress = false;
+// let isKeyPress = false;
 
 document.addEventListener("keydown", (event) => {
-  if (isKeyPress || isBlockedKeyboard) return;
+  // (isKeyPress || isBlockedKeyboard)
+  if (isBlockedKeyboard) return;
   if (
     !variables.btnStart.classList.contains("hidden") ||
-    userInput.length >= lengthInput
+    userInput.length >= randomIndices.length
   ) {
     return;
   }
-  isKeyPress = true;
+  // isKeyPress = true;
 
   const code = event.code;
   console.log(code);
-  if (code.startsWith("Key") || code.startsWith("Digit")) {
-    const char = code.startsWith("Key") ? code.slice(3) : code.slice(5);
-    variables.input.textContent += char;
-    updateUserInput(char);
+  let char = "";
+  if (code.startsWith("Key")) {
+    char = code.slice(3);
+  } else if (code.startsWith("Digit")) {
+    char = code.slice(5);
   }
+      if (char) {
+        // isKeyPress = true;
+        // variables.input.textContent += char;
+        updateUserInput(char);
+      }
 });
 
 document.addEventListener("keyup", (event) => {
-  isKeyPress = false;
+  // isKeyPress = false;
 });
 
 // Virtual keyboard
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
-    if (lengthUserInput < lengthInput) {
+      //  (lengthUserInput < lengthInput)
+    if (userInput.length < randomIndices.length && !isBlockedKeyboard) {
       updateUserInput(button.textContent.trim());
-      console.log("Handler attached");
+
       // console.log(`userInput v : ${updateUserInput(button.textContent)}`);
     }
   });
 });
 
 let isReapedUsed = true;
-
+let userSequence = [];
 function validUserInput() {
   let buttonsArr;
   if (variables.btnEasy.classList.contains("button_active")) {
@@ -130,7 +138,14 @@ function validUserInput() {
     buttonsArr[index].textContent.trim()
   );
 
-  const userSequence = userInput.split("").map((item) => item.trim());
+  if (isReapedUsed) {
+    isReapedUsed = false;
+    console.log(`delete : ${userInput }`)
+    userSequence.pop()
+    console.log(`delete 1: ${userSequence }`)
+  }
+
+   userSequence = userInput.split("").map((item) => item.trim());
 
   console.log(`const correctSequence :${correctSequence} `);
   console.log(`const user Sequence :${userSequence}`);
@@ -141,12 +156,16 @@ function validUserInput() {
       // console.log(`correctSequence ${i}:${correctSequence[i]} `);
       if (isReapedUsed) {
         isReapedUsed = false;
+         console.log(`delete 3 : ${userSequence }`)
         showMessage("you  have last chance");
+        userSequence.pop()
+        console.log(`delete 4: ${userSequence}`)
         lightingRandomButton();
       } else {
-        resetGame();
+        startGame();
         showMessage("you lues, game over");
       }
+      return;
     }
   }
 
@@ -318,6 +337,7 @@ variables.btnRepeat.addEventListener("click", () => {
 
   if (isReapedUs) return;
   variables.btnRepeat.classList.add("disable");
+  variables.input.textContent = variables.input.textContent.slice(0, -1);
   isReapedUs = true;
   lightingRandomButton();
 });
