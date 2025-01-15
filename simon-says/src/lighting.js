@@ -31,6 +31,7 @@ function randomButtons(round) {
   } else if (variables.btnHard.classList.contains("button_active")) {
     count = 36;
   }
+  console.log(`round: ${round / 2}`);
   while (randomIndices.length < round) {
     const randomIndex = Math.floor(Math.random() * count);
     if (!randomIndices.includes(randomIndex)) {
@@ -85,43 +86,55 @@ function updateUserInput(char) {
 }
 
 // Physical keyboard
-let isKeyPress = false;
-
+let isProcessingKey = false;
+let currentKey = null;
 document.addEventListener("keydown", (event) => {
-  // (isKeyPress || isBlockedKeyboard)
   if (isBlockedKeyboard) return;
+  if (isProcessingKey) return;
   if (
     !variables.btnStart.classList.contains("hidden") ||
     userInput.length >= randomIndices.length
   ) {
     return;
   }
-  isKeyPress = true;
 
+  isProcessingKey = true;
+  event.stopPropagation();
+  if (currentKey === event.code) {
+    return;
+  }
+  currentKey = event.code;
+  const buttonActive = document.querySelector(".light");
+  if (buttonActive) return;
   const code = event.code;
-  // console.log(code);
   let char = "";
   if (code.startsWith("Key")) {
     char = code.slice(3);
   } else if (code.startsWith("Digit")) {
     char = code.slice(5);
   }
+
   if (char) {
-    // isKeyPress = true;
     updateUserInput(char);
     buttons.forEach((button) => {
       if (button.textContent === char) {
         button.classList.add("light");
-        setTimeout(() => {
-          button.classList.remove("light");
-        }, 300);
       }
     });
   }
 });
 
 document.addEventListener("keyup", (event) => {
-  isKeyPress = false;
+  if (currentKey === event.code) {
+    currentKey = null;
+  }
+  event.stopPropagation();
+  isProcessingKey = false;
+  buttons.forEach((button) => {
+    setTimeout(() => {
+      button.classList.remove("light");
+    }, 300);
+  });
 });
 
 // Virtual keyboard
@@ -225,7 +238,6 @@ function nextRound() {
   variables.spanCount.textContent = roundScore;
   variables.input.textContent = "";
   userInput = "";
-  console.log(`length: ${randomIndices.length}`);
   isReapedUsed = true;
   isReapedUs = false;
   randomIndices = [];
