@@ -55,7 +55,6 @@
   display: flex;
   align-items: center;
   letter-spacing: 0.06rem;
-  
 }
 
 .main {
@@ -136,11 +135,11 @@
 
 .tabs {
   transition: background-color 0.5s ease-in-out;
+  cursor: pointer;
 }
 
 @media (hover: hover) {
   .tabs:hover {
-    cursor: pointer;
     background-color: bisque;
   }
 }
@@ -159,9 +158,9 @@
 }
 
 .disable {
-  opacity: 0.8;
+  opacity: 0.6;
   pointer-events: none;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 /* Popup */
@@ -199,20 +198,20 @@
 .close-popup {
   display: flex;
   padding: 20px 40px;
-  border: 3px solid black ;
+  border: 3px solid black;
   cursor: pointer;
   border-radius: 8px;
   align-items: center;
   justify-content: center;
-  color:  #007bff;
+  color: #007bff;
   font-size: 1.3rem;
   letter-spacing: 0.06rem;
   transition: background-color 0.4s ease-in-out;
 }
 
-@media(hover:hover) {
+@media (hover: hover) {
   .close-popup:hover {
-    background-color:  #0056b3;
+    background-color: #0056b3;
   }
 }
 
