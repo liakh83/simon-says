@@ -165,6 +165,10 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => {
     if (userInput.length < randomIndices.length && !isBlockedKeyboard) {
       updateUserInput(button.textContent.trim());
+      button.classList.add('light')
+      setTimeout(() => {
+        button.classList.remove("light")
+      }, 400)
     }
   });
 });
