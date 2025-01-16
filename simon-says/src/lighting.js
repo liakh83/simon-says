@@ -88,6 +88,21 @@ function updateUserInput(char) {
 // Physical keyboard
 let isProcessingKey = false;
 let currentKey = null;
+
+function getAllowedKey() {
+  if (variables.btnEasy.classList.contains("button_active")) {
+    return variables.buttonsNumber.map((button) => button.textContent);
+  } else if (variables.btnMedium.classList.contains("button_active")) {
+    return variables.buttonsLetter.map((button) => button.textContent);
+  } else if (variables.btnHard.classList.contains("button_active")) {
+    return [
+      ...variables.buttonsLetter.map((button) => button.textContent),
+      ...variables.buttonsNumber.map((button) => button.textContent),
+    ];
+  }
+  return [];
+}
+
 document.addEventListener("keydown", (event) => {
   if (isBlockedKeyboard) return;
   if (isProcessingKey) return;
@@ -104,6 +119,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   currentKey = event.code;
+
   const buttonActive = document.querySelector(".light");
   if (buttonActive) return;
   const code = event.code;
@@ -112,6 +128,13 @@ document.addEventListener("keydown", (event) => {
     char = code.slice(3);
   } else if (code.startsWith("Digit")) {
     char = code.slice(5);
+  }
+
+  const allowedKey = getAllowedKey();
+  // console.log(allowedKey);
+  if (!allowedKey.includes(char)) {
+    isProcessingKey = false;
+    return;
   }
 
   if (char) {
@@ -311,6 +334,7 @@ function createPopup(text) {
   closePopup.addEventListener("click", () => {
     background.classList.add("hidden-none");
   });
+
   return background;
 }
 
